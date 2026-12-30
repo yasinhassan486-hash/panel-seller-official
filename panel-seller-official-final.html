@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Panel Seller official — আমাদের ডিজিটাল পণ্য দেখুন এবং অর্ডার করুন।">
+<meta name="theme-color" content="#ffffff">
+<title>Panel Seller official</title>
+<style>
+:root{--purple:#7138dc;--purple2:#8c5bf0;--pink:#ec1762;--ink:#171827;--muted:#77798b;--line:#eeeaf7;--bg:#f8f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:82px}
+.wrap{max-width:1050px;margin:auto;padding:0 14px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:950;font-size:18px;line-height:1.05;color:#20203a}
+.logo-mark{height:42px;width:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#24165b,#914eff);color:white;font-size:20px}
+.logo b{color:var(--purple)}.auth{display:flex;gap:8px}.auth button{border:1px solid #e6e2ee;border-radius:11px;padding:10px 14px;background:#fff;font-weight:800;color:#303044}.auth .register{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 12px #ec176233}
+.notice{margin:16px auto 14px;background:#fff3f8;border:1px solid #f7d4e2;color:#d82b65;border-radius:30px;padding:11px 15px;font-size:13px;display:flex;gap:10px;align-items:center}.notice strong{white-space:nowrap}
+.banner{height:190px;border-radius:17px;background:linear-gradient(110deg,#170d3e,#6427b7 55%,#ff3d89);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:22px;overflow:hidden;position:relative;box-shadow:0 8px 22px #4b1d8d22}
+.banner:after{content:"";position:absolute;width:230px;height:230px;border:30px solid #ffffff18;border-radius:50%;right:-45px;top:-70px}
+.banner small{font-weight:900;letter-spacing:2px;color:#ffe86d}.banner h1{font-size:clamp(24px,5vw,42px);line-height:1.05;margin:10px 0}.banner p{margin:0;color:#eee1ff;font-size:13px}.banner .symbol{font-size:80px;z-index:1;text-shadow:0 8px 20px #16052c}
+.dots{display:flex;justify-content:center;gap:8px;padding:11px}.dots i{width:8px;height:8px;border-radius:50%;background:#d7d2e3}.dots i.active{background:var(--purple)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0 20px}
+.cat{border:1px solid #e7e2f0;border-radius:30px;background:#fff;padding:12px 5px;font-weight:850;font-size:13px;color:#373447;cursor:pointer}.cat.active{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 12px #7138dc44}
+.section-title{display:flex;align-items:center;gap:12px;margin:20px 0 14px;font-weight:950;font-size:19px}.section-title:before,.section-title:after{content:"";height:2px;background:#d9c9fb;flex:1}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.product{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 13px #30204b0a}
+.product-img{height:150px;background:linear-gradient(135deg,#21104d,#8a39dd);display:grid;place-items:center;color:#fff;font-size:48px;position:relative}
+.product-img .label{position:absolute;left:8px;top:8px;background:#7b40dc;color:white;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:900}
+.product-body{padding:11px}.product h3{font-size:14px;margin:0 0 5px;min-height:36px}.desc{font-size:11px;color:var(--muted);min-height:30px;line-height:1.5}.price{font-size:18px;font-weight:950;color:#12a85a;margin:9px 0}.buy{width:100%;border:0;border-radius:9px;background:linear-gradient(90deg,var(--purple),#9b58ed);color:#fff;padding:10px;font-weight:900;cursor:pointer}
+.bottom{position:fixed;z-index:12;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #24143b0b}.bottom-inner{max-width:650px;margin:auto;display:grid;grid-template-columns:1fr 1fr;padding:7px 12px}.navitem{border:0;background:transparent;padding:7px;color:#55566a;font-weight:700;cursor:pointer}.navitem span{display:block;font-size:22px}.navitem.active{color:var(--purple);background:#f1eaff;border-radius:15px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}.panel.show{display:block}.panel h2{margin:0 0 10px;font-size:20px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;padding:11px;border:1px solid #e3deed;border-radius:9px;font:inherit;background:#fff}textarea{min-height:75px}.send{background:var(--pink);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:900;width:100%;cursor:pointer}.hint{font-size:11px;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:25px 10px;color:#89889a;font-size:11px}
+@media(min-width:720px){.products{grid-template-columns:repeat(4,1fr)}.product-img{height:170px}.banner{height:230px}.wrap{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="#"><span class="logo-mark">PS</span><span>PANEL<br><b>SELLER OFFICIAL</b></span></a>
+</div></header>
+<main class="wrap">
+<div class="notice"><strong>📢 NOTICE</strong><span id="noticeText">Panel Seller official-এ স্বাগতম! নতুন পণ্য দেখতে নিচে যান।</span></div>
+<section class="banner"><div><small>WELCOME TO</small><h1>PANEL SELLER<br>OFFICIAL</h1><p>পণ্যের ছবি ও দাম দেখুন, পছন্দ হলে WhatsApp-এ যোগাযোগ করুন।</p></div><div class="symbol">✦</div></section>
+<div class="dots"><i class="active"></i><i></i><i></i><i></i><i></i></div>
+<nav class="categories" aria-label="পণ্যের বিভাগ">
+<button class="cat active" data-filter="all">◉ ALL</button><button class="cat" data-filter="mobile">♟ MOBILE</button><button class="cat" data-filter="pc">▣ PC</button><button class="cat" data-filter="other">✦ OTHER</button>
+</nav>
+<div class="section-title">OUR PRODUCTS</div>
+<section class="products" id="products">
+<article class="product" data-category="mobile"><div class="product-img">🎮<span class="label">FEATURED</span></div><div class="product-body"><h3>আপনার পণ্যের নাম ০১</h3><div class="desc">এখানে পণ্যের বিবরণ লিখুন।</div><div class="price">৳ ০০০</div><button class="buy" onclick="sendWhatsAppOrder(\'আপনার পণ্যের নাম ০১\', \'৳ ০০০\')">BUY NOW</button></div></article>
+<article class="product" data-category="mobile"><div class="product-img">⚡</div><div class="product-body"><h3>আপনার পণ্যের নাম ০২</h3><div class="desc">এখানে পণ্যের বিবরণ লিখুন।</div><div class="price">৳ ০০০</div><button class="buy" onclick="sendWhatsAppOrder(\'আপনার পণ্যের নাম ০২\', \'৳ ০০০\')">BUY NOW</button></div></article>
+<article class="product" data-category="pc"><div class="product-img">💻</div><div class="product-body"><h3>আপনার পণ্যের নাম ০৩</h3><div class="desc">এখানে পণ্যের বিবরণ লিখুন।</div><div class="price">৳ ০০০</div><button class="buy" onclick="sendWhatsAppOrder(\'আপনার পণ্যের নাম ০৩\', \'৳ ০০০\')">BUY NOW</button></div></article>
+<article class="product" data-category="other"><div class="product-img">💎</div><div class="product-body"><h3>আপনার পণ্যের নাম ০৪</h3><div class="desc">এখানে পণ্যের বিবরণ লিখুন।</div><div class="price">৳ ০০০</div><button class="buy" onclick="sendWhatsAppOrder(\'আপনার পণ্যের নাম ০৪\', \'৳ ০০০\')">BUY NOW</button></div></article>
+</section>
+
+<section style="margin:22px 0;background:#fff;border:1px solid #eeeaf7;border-radius:15px;padding:16px;text-align:center">
+  <h2 style="font-size:17px;margin:0 0 10px">যোগাযোগ</h2>
+  <p style="margin:7px 0;color:#55566a;font-size:14px">WhatsApp / IMO: <a href="https://wa.me/8801342023626" style="color:#7138dc;font-weight:800">01342023626</a></p>
+  <p style="margin:7px 0;color:#55566a;font-size:14px">WhatsApp / IMO: <a href="https://wa.me/8801614722469" style="color:#7138dc;font-weight:800">01614722469</a></p>
+</section>
+</main>
+<footer>© <span id="year"></span> Panel Seller official</footer>
+<div class="bottom"><div class="bottom-inner" style="grid-template-columns:1fr"><button class="navitem active" id="homeNav" onclick="goHome()"><span>⌂</span>Home</button></div></div>
+<script>
+const WHATSAPP_NUMBER="8801342023626"; // অর্ডার এই নম্বরে যাবে
+function sendWhatsAppOrder(button){
+  const card = button.closest('.product');
+  const product = card.querySelector('h3').textContent.trim();
+  const price = card.querySelector('.price').textContent.trim();
+  const message =
+`আসসালামু আলাইকুম। Panel Seller official থেকে এই পণ্যটি অর্ডার করতে চাই।
+
+পণ্যের নাম: ${product}
+দেখানো দাম: ${price}
+
+পণ্যটি পাওয়ার নিয়ম ও পরবর্তী ধাপ জানাবেন।
+ধন্যবাদ।`;
+  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank');
+}
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('.product').forEach(p=>{
+    p.style.display=(b.dataset.filter==='all'||p.dataset.category===b.dataset.filter)?'':'none';
+  });
+}));
+document.getElementById('year').textContent=new Date().getFullYear();
+function goHome(){window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body></html>
